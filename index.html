@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>MaTabApp</title>
+<meta name="claude:search" content="MaTabApp is a guitar and piano songbook: lyrics with chords on top, a favourites list sorted by title or artist, transposition, capo, tempo-driven auto-scroll and live chord diagrams. Paste a chord sheet to add a song, then edit chords by tapping them. Also called a tab app, chord sheet reader or ChordPro viewer. Blue header, red chords on white.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9d5e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16333f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MaTabApp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="library">
+  <header class="top">
+    <div class="row"><h1>MaTabApp</h1><button id="libMenu">Backup</button><button id="add" class="main">Add song</button></div>
+    <input id="search" type="search" placeholder="Search title, artist or lyrics" aria-label="Search songs" autocomplete="off">
+    <div class="row">
+      <div class="seg" id="filter"><button data-v="all">All songs</button><button data-v="fav">Favourites</button></div>
+      <div class="seg" id="sort"><button data-v="title">By title</button><button data-v="artist">By artist</button></div>
+    </div>
+  </header>
+  <div id="list" class="scrolly"></div>
+</main>
+
+<main id="song" hidden>
+  <header class="top">
+    <div class="row">
+      <button id="back" aria-label="Back to the list">‹ Songs</button>
+      <div class="name"><h2 id="sTitle"></h2><p id="sArtist"></p></div>
+      <button id="star" class="star" aria-label="Favourite">★</button>
+      <button id="edit">Edit</button>
+    </div>
+    <div class="tools" id="tools">
+      <div class="seg" id="inst"><button data-v="guitar">Guitar</button><button data-v="piano">Piano</button></div>
+      <div class="step" id="trBox"><button id="trDown" aria-label="Transpose down one semitone">−</button><button id="trVal" aria-label="Transposition, tap to reset"></button><button id="trUp" aria-label="Transpose up one semitone">+</button></div>
+      <div class="step" id="capoBox"><button id="cpDown" aria-label="Capo down">−</button><button id="cpVal" aria-label="Capo, tap to reset"></button><button id="cpUp" aria-label="Capo up">+</button></div>
+      <button id="more">Options</button>
+    </div>
+    <div class="tools" id="editTools" hidden>
+      <button id="undo">Undo</button><button id="eDetails">Details</button><button id="eText">Edit as text</button><button id="eTap">Tap timing</button><button id="eDelete">Delete song</button>
+    </div>
+  </header>
+  <div class="stage">
+    <div id="sheet" class="scrolly" tabindex="-1"></div>
+    <aside id="dock">
+      <div id="charts"></div>
+      <div id="transport">
+        <button id="restart" aria-label="Back to the start"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
+        <button id="play" class="main">Play</button>
+        <div class="step"><button id="bpmDown" aria-label="Slower">−</button><button id="bpmVal" aria-label="Tempo settings"></button><button id="bpmUp" aria-label="Faster">+</button></div>
+      </div>
+      <div id="tapbar" hidden><button id="tapCancel">Cancel</button><button id="tapHit" class="main">Tap</button><button id="tapDone">Done</button></div>
+    </aside>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT"><form id="dlgF" method="dialog"></form></dialog>
+<div id="toast" role="status"></div>
+<script src="music.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
